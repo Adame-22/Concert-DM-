@@ -91,6 +91,7 @@ Il reprend toute la face avant et la face arrière de la Soundcraft Delta SR d�
 
 - **Bac à matériel** (face arrière, onglet Jouer) : choisis un appareil et qui joue devant. Il arrive par terre ; attrape sa fiche et branche-la. Le son suit le vrai trajet (prise, LINE, 48 V, GAIN, EQ, ON, fader, MIX ou groupes, master). Une enceinte ajoutée s’entend dans la salle, un retour ajouté un peu (il est sur scène). Le matériel ajouté est gardé sur l’appareil.
 - **Loupe** : Haut (gain et égaliseur), Milieu (aux, pan, boutons), Bas (faders). ◀ ▶ passent d’une voie à l’autre ; en loupe, toucher le fond d’une voie la centre.
+- **Téléphone et tablette** : sur écran tactile, la table s’ouvre déjà agrandie à une taille faite pour les doigts, se zoome en pinçant à deux doigts, et le panneau devient un tiroir en bas. Replié, il montre toujours l’étape en cours (exercice, panne, bouton à trouver) ou le nom et la valeur du bouton touché ; on le tire pour lire le détail.
 
 Inventé pour le simulateur, à vérifier sur la vraie table : les claviers branchés en jack (LINE enfoncé), les instruments joués et les niveaux d’entrée, le câblage de départ à l’arrière, la réverb nourrie par AUX 4 et revenant sur FX 1, INSERT qui ne produit rien, le 48 V sans effet sur les voies 13 et 14, le seuil du larsen et les courbes des potards.
 

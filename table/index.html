@@ -8,8 +8,9 @@
 <button id="pw" aria-pressed="false"><i></i><span>Allumer</span></button>
 <div id="vw" role="group" aria-label="Côté de la table"><button id="v-top" aria-pressed="true">Dessus</button><button id="v-rear" aria-pressed="false">Arrière</button></div>
 <div id="zoom"><button id="zo" aria-label="Reculer">−</button><button id="zf">Tout voir</button><button id="zi" aria-label="Zoomer">+</button><button id="un" disabled>Annuler</button></div>
-<div id="ls" role="group" aria-label="Où tu écoutes"><span>J’écoute</span></div></header>
+<div id="ls" role="group" aria-label="Où tu écoutes"><span>J’écoute</span></div>
+<label id="lsw"><span>J’écoute</span><select id="lsel" aria-label="Où tu écoutes"></select></label></header>
 <main><section id="view" aria-label="La table"><div id="desk"></div></section>
-<aside><nav id="tabs"></nav><div id="task" aria-live="polite"></div><div id="info"></div></aside></main>
+<aside><button id="grip" aria-expanded="false" aria-controls="task"><span id="peek" aria-live="polite"></span><b class="gi" aria-hidden="true">▲</b></button><nav id="tabs"></nav><div id="task" aria-live="polite"></div><div id="info"></div></aside></main>
 <script src="data.js"></script><script src="rear.js"></script><script src="audio.js"></script><script src="app.js"></script>
 </body></html>

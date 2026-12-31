@@ -170,8 +170,8 @@ let aims='';function aim(){let a=[];if(ex&&mode==='ex'&&ex.p<EX[ex.i].t.length)a
  const s=sel&&!quiz?(()=>{const b=box(sel);return`<rect class="sel" x="${b[0]}" y="${b[1]}" width="${b[2]}" height="${b[3]}" rx="${C[sel].t==='kn'?22:6}"/>`})():'';$('marks').innerHTML=s+m;
  const id=side+mode+(quiz?quiz.k:'')+a.join();if(id!==aims){aims=id;if(ks.length)see(ks[0])}}
 function see(k){const v=$('view'),r=(k.nodeType?k:$(k)).getBoundingClientRect(),q=v.getBoundingClientRect();if(r.top<q.top+10||r.bottom>q.bottom-60||r.left<q.left+10||r.right>q.right-10)v.scrollBy({left:r.left+r.width/2-q.left-q.width/2,top:r.top+r.height/2-q.top-q.height/2,behavior:calm?'auto':'smooth'})}
-function go(m){mode=m;ex=null;quiz=null;pan=m==='panne'?pan:null;if(m==='panne')newPan();else if(m==='quiz')newQ();task();info()}
-function startEx(i){mode='ex';if(side==='rear')setSide('top');ex={i,p:0};quiz=null;sel=null;if(i===3||i>3)setListen('room');Snd.howl.fill(0);load(EX[i].s());task();if(!on)power()}
+function go(m){mode=m;ex=null;quiz=null;pan=m==='panne'?pan:null;if(m==='panne')newPan();else if(m==='quiz')newQ();task();info();sheet(m==='ex')}
+function startEx(i){mode='ex';if(side==='rear')setSide('top');ex={i,p:0};quiz=null;sel=null;if(i===3||i>3)setListen('room');Snd.howl.fill(0);load(EX[i].s());task();sheet(false);if(!on)power()}
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(b)go(b.id.slice(2))};
 $('task').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.x)return startEx(+b.dataset.x);const a=b.dataset.a;
  if(a==='pw')power();if(a==='show')load(show());if(a==='zero')load(zero());if(a==='wall')load({...S,...WIRE()});if(a==='wno')load({...S,...Object.fromEntries(Object.keys(DEV).filter(d=>d!=='alim').map(d=>['w.'+d,'']))});if(a==='list'){ex=null;task()}if(a==='np')newPan();if(a==='hint'){pan.hint++;task()}if(a==='nq')newQ();if(a==='sq'){quiz.miss=2;quiz.msg='<p>Il est entouré en jaune.</p>';task()}};
@@ -180,7 +180,8 @@ function check(){if(ex&&mode==='ex'){const t=EX[ex.i].t;let m=false;while(ex.p<t
 /* ---------- écoute et courant ---------- */
 const LS=[['room','Salle'],['phones','Casque'],['x1','Géné'],['x2','Clav'],['x3','Guit'],['x4','Chant']];
 $('ls').insertAdjacentHTML('beforeend',LS.map(l=>`${l[0]==='x1'?'<span>Retours</span>':''}<button id="l-${l[0]}">${l[1]}</button>`).join(''));
-function setListen(l){listen=l;LS.forEach(x=>$('l-'+x[0]).setAttribute('aria-pressed',x[0]===l));dirty=true}
+function setListen(l){listen=l;LS.forEach(x=>$('l-'+x[0]).setAttribute('aria-pressed',x[0]===l));const q=$('lsel');if(q&&q.value!==l)q.value=l;dirty=true}
+$('lsel').innerHTML=LS.map(l=>`<option value="${l[0]}">${l[0][0]==='x'?'Retour '+l[1]:l[1]}</option>`).join('');$('lsel').onchange=e=>{setListen(e.target.value);check()};
 $('ls').onclick=e=>{const b=e.target.closest('button');if(b){setListen(b.id.slice(2));check()}};
 async function power(){if(busy)return;if(!on&&S['w.alim']!=='@m.pow'){if(side!=='rear')setSide('rear');rmsg='<p class="bad">La table n’a pas de courant. Branche le bloc d’alimentation.</p>';rsel='@m.pow';rinfo();return}const s=$('pw').lastChild;if(on){on=false;Snd.stop();s.textContent='Allumer';$('pw').setAttribute('aria-pressed',false);meters();paintAll();task();return}
  busy=true;try{await Snd.start(p=>s.textContent=`Les musiciens s’installent, ${Math.round(p*100)} %`);on=true;s.textContent='Éteindre';$('pw').setAttribute('aria-pressed',true);dirty=true;paintAll()}catch(e){s.textContent='Le son ne marche pas ici';console.error(e)}busy=false;task()}
@@ -191,7 +192,7 @@ const lamp=(id,o)=>{if(lit[id]!==o){lit[id]=o;$(id).classList.toggle('on',o)}};
 const hb=document.createElement('div');hb.id='howl';hb.hidden=true;hb.setAttribute('role','alert');document.querySelector('main').append(hb);
 function meters(){const ap=anyPfl(S);for(let g=1;g<=4;g++)bar('G'+g,on?Snd.rms(S['m.gm']?'t'+g:`g${g}.`)[0]:-120);bar('ML',on&&!ap?Snd.rms('L')[0]:-120);bar('MR',on?Snd.rms(ap?'pfl':'R')[0]:-120);
  for(let n=1;n<=16;n++)lamp('K'+n,on&&(S[`c${n}.pfl`]||Snd.rms(`c${n}.`)[1]>.72));lamp('Lphones',on&&ap)}
-let last=0;function tick(t){requestAnimationFrame(tick);if(t-last<40)return;last=t;let h=0;if(on&&S['w.alim']!=='@m.pow')power();if(on){h=Snd.larsen(S);Snd.apply(S,listen);meters()}
+let last=0;function tick(t){requestAnimationFrame(tick);if(t-last<40)return;last=t;paintPeek();let h=0;if(on&&S['w.alim']!=='@m.pow')power();if(on){h=Snd.larsen(S);Snd.apply(S,listen);meters()}
  if(hb.hidden===!!h){hb.hidden=!h;if(h)hb.textContent=`Ça siffle sur la voie ${h}, ${CH[h].n}. Baisse son fader, son GAIN ou son AUX.`}
  if(!drag&&(dirty||ex)){dirty=false;check()}}
 /* ---------- gestes ---------- */
@@ -285,7 +286,7 @@ function xmake(o){const K=KIT[o.kit],W2=(K.st?PCW:WHO).find(w=>w[0]===o.w)||[o.w
 function xdraw(){const g=$('xdev');if(!g)return;g.innerHTML=xtra.map(o=>{const d=DEV[xkeys(o)[0]];return`<g class="dv" data-d="${d.k}" transform="translate(${xX(o)} ${d.y+34})"><rect x="-30" y="-8" width="60" height="78" rx="5" fill="#fff" opacity=".001"/>${ICO[d.ic]}<rect x="-30" y="42" width="60" height="${d.l.length>1?29:17}" fill="#ece2c0"/>${d.l.map((t,i)=>`<text x="0" y="${54+i*13}" class="hand">${t}</text>`).join('')}</g>`}).join('')}
 function xadd(){const used=xtra.map(o=>o.slot);let slot=0;while(used.includes(slot))slot++;if(slot>11){rmsg='<p class="bad">Plus de place par terre. Retire un appareil d’abord.</p>';rsel=null;rinfo();return}
  const o={k:'x'+(++xseq),kit:kitSel.k,w:KIT[kitSel.k].out?'':kitSel.w,slot};xtra.push(o);xmake(o);xkeys(o).forEach(k=>{S['w.'+k]='';if(on)Snd.addDev(DEV[k])});xsave();xdraw();cables();task();
- const K=KIT[o.kit];rsel=null;rmsg=`<p class="good">${K.n} posé par terre, derrière la table.</p><p>Attrape sa fiche et branche-la : ${K.out?(K.ty==='xlr'?'une sortie XLR, comme MIX LEFT ou MIX RIGHT.':'une sortie jack, comme AUX.'):K.ty==='xlr'?'une entrée MIC I/P (grosse prise ronde).':'une entrée LINE I/P (jack)'+(K.st?', ou LEFT et RIGHT sur les voies 15 et 16.':'.')}</p>`;rinfo();raim(xkeys(o));
+ const K=KIT[o.kit];rsel=null;rmsg=`<p class="good">${K.n} posé par terre, derrière la table.</p><p>Attrape sa fiche et branche-la : ${K.out?(K.ty==='xlr'?'une sortie XLR, comme MIX LEFT ou MIX RIGHT.':'une sortie jack, comme AUX.'):K.ty==='xlr'?'une entrée MIC I/P (grosse prise ronde).':'une entrée LINE I/P (jack)'+(K.st?', ou LEFT et RIGHT sur les voies 15 et 16.':'.')}</p>`;rinfo();raim(xkeys(o));sheet(false);
  requestAnimationFrame(()=>{const e=document.querySelector(`.pl[data-d="${xkeys(o)[0]}"]`);if(e)see(e)})}
 function xdel(k){const o=xtra.find(e=>e.k===k);if(!o)return;const ks=xkeys(o);if(ks.includes(hand))hand=null;ks.forEach(q=>S['w.'+q]='');if(on){Snd.patch(S);ks.forEach(q=>Snd.delDev(DEV[q]))}
  ks.forEach(q=>{delete DEV[q];delete S['w.'+q]});xtra=xtra.filter(e=>e!==o);xsave();xdraw();rmsg='';rsel=null;after();task()}
@@ -304,8 +305,9 @@ const PARTS=[['Haut','gain et égaliseur',-14,372],['Milieu','aux, pan et bouton
 const COLS=[...CH.slice(1).map((c,i)=>[i*64,64,`Voie ${i+1}`,c.n]),...GR.slice(1).map((g,i)=>[1024+i*66,66,`Groupe ${i+1}`,g]),[1288,112,'Master','']];
 const lp={on:false,part:0,col:0};
 $('view').insertAdjacentHTML('beforeend',`<div id="lp" role="group" aria-label="Loupe"><button data-lp="prev" aria-label="Voie précédente">◀</button>${PARTS.map((p,i)=>`<button data-lp="${i}" aria-pressed="false" title="${p[1]}">${p[0]}</button>`).join('')}<button data-lp="all">Tout</button><button data-lp="next" aria-label="Voie suivante">▶</button><span id="lpw" aria-live="polite"></span></div>`);
-function lpGo(smooth){const[,,y0,y1]=PARTS[lp.part],k=Math.min(4200,Math.max(whole(),(view.clientHeight-20)/(y1-y0)*(W+104)))/(W+104);own=true;lp.on=true;zf=k*(W+104);size();
- const[x,w]=COLS[lp.col];view.scrollTo({left:8+(x+52)*k-(view.clientWidth-w*k)/2,top:8+(y0+34)*k-2,behavior:smooth&&!calm?'smooth':'auto'});paintLp()}
+function lpGo(smooth){const vh=view.clientHeight-20,vw=view.clientWidth,K=W+104,k=Math.min(4200/K,Math.max(whole()/K,Math.min(1.8,Math.max(1.25,vh/380)))),vis=vh/k,[,,y0,y1]=PARTS[lp.part];
+ let top=lp.part===0?y0:lp.part===2?y1-vis:(y0+y1-vis)/2;top=Math.max(-34,Math.min(1072-vis,top));own=true;lp.on=true;zf=k*K;size();
+ const[x,w]=COLS[lp.col];view.scrollTo({left:8+(x+52)*k-(vw-w*k)/2,top:8+(top+34)*k,behavior:smooth&&!calm?'smooth':'auto'});paintLp()}
 function paintLp(){document.querySelectorAll('#lp [data-lp]').forEach(b=>{if(/^\d$/.test(b.dataset.lp))b.setAttribute('aria-pressed',lp.on&&+b.dataset.lp===lp.part)});const c=COLS[lp.col];$('lpw').textContent=lp.on?c[2]+(c[3]?' · '+c[3]:''):''}
 $('lp').onclick=e=>{const b=e.target.closest('[data-lp]');if(!b)return;const a=b.dataset.lp;
  if(a==='all'){lp.on=false;own=false;zf=whole();size();paintLp();return}
@@ -319,6 +321,31 @@ addEventListener('resize',()=>{if(lp.on)requestAnimationFrame(()=>lpGo(false))})
 // Sono Sim coupe le son quand on quitte l'onglet de la table
 addEventListener('message',e=>{if(e.data==='sonosim:pause'&&on)power()});
 if(window.top!==window)document.documentElement.classList.add('in-frame');
+/* ---------- téléphone et tablette : tiroir, pincement, loupe automatique ---------- */
+const narrow=()=>innerWidth<900||matchMedia('(pointer:coarse)').matches;
+function sheet(open){if(!narrow())return;document.body.classList.toggle('sheet',!!open);if(!open)document.querySelector('aside').scrollTop=0;$('grip').setAttribute('aria-expanded',!!open)}
+$('grip').onclick=()=>sheet(!document.body.classList.contains('sheet'));
+// la ligne du tiroir : l'étape en cours, la panne, ou le bouton que tu viens de toucher
+function peekHtml(){
+ if(mode==='ex'&&ex){const E=EX[ex.i];return ex.p>=E.t.length?`<b class="good">Réussi !</b> ${E.n}`:`<span class="soft">Étape ${ex.p+1}/${E.t.length} ·</span> ${E.t[ex.p][0]}`}
+ if(mode==='ex')return'Choisis un exercice.';
+ if(mode==='quiz'&&quiz)return quiz.ok?'<b class="good">Trouvé !</b> Touche ici pour la suite.':`Trouve : <b>${qn(quiz.k)}</b>`;
+ if(mode==='panne'&&pan)return pan.ok?'<b class="good">Réparé !</b> Touche ici pour une autre panne.':`<b>Panne :</b> ${pan.f[0]==='m'?'plus aucun son dans la salle':`on n’entend plus la voie ${pan.n}`}. Trouve ce qui bloque.`;
+ if(side==='rear')return hand?`Tu tiens la fiche <b>${DEV[hand].n}</b>. Pose-la sur une prise.`:rsel&&SOCK[rsel]?`<b>${rname(rsel)}</b> · ${occ(S,rsel)?.n||'rien de branché'}`:'Attrape une fiche et pose-la sur une prise.';
+ const k=hov||sel;if(k&&C[k])return`<b>${name(k)}</b> · ${fmt(k)}`;
+ return on?'Touche un bouton pour savoir à quoi il sert.':'Allume la table pour entendre les musiciens.'}
+function paintPeek(){const e=$('peek');if(!e||!narrow())return;const h=peekHtml();if(e.innerHTML!==h)e.innerHTML=h}
+// pincer à deux doigts pour zoomer, n'importe où sur la table
+let pz=null;
+view.addEventListener('touchstart',e=>{if(e.touches.length===2){const[a,b]=e.touches;pz={d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)||1,z:zf};drag=null;view.classList.remove('pan')}},{passive:true});
+view.addEventListener('touchmove',e=>{if(!pz||e.touches.length!==2)return;if(e.cancelable)e.preventDefault();const[a,b]=e.touches,d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),z=Math.max(whole(),Math.min(4200,pz.z*d/pz.d));
+ if(Math.abs(z-zf)<2)return;if(lp.on){lp.on=false;paintLp()}zoom(z/zf,{clientX:(a.clientX+b.clientX)/2,clientY:(a.clientY+b.clientY)/2})},{passive:false});
+view.addEventListener('touchend',e=>{if(e.touches.length<2)pz=null});view.addEventListener('touchcancel',()=>{pz=null});
+document.addEventListener('gesturestart',e=>e.preventDefault());
+// en loupe, glisser d'une voie à l'autre met à jour le nom de la voie
+let lpScroll=0;view.addEventListener('scroll',()=>{if(!lp.on||side!=='top'||lpScroll)return;lpScroll=requestAnimationFrame(()=>{lpScroll=0;const k=zf/(W+104),x=(view.scrollLeft+view.clientWidth/2-8)/k-52,y=(view.scrollTop+view.clientHeight/2-8)/k-34,i=COLS.findIndex(([c,w])=>x>=c&&x<c+w),pt=y<364?0:y<686?1:2;if((i>=0&&i!==lp.col)||pt!==lp.part){if(i>=0)lp.col=i;lp.part=pt;paintLp()}})},{passive:true});
+// sur écran tactile, la table s'ouvre déjà agrandie, à une taille faite pour les doigts
+if(matchMedia('(pointer:coarse)').matches)setTimeout(()=>{if(side==='top'&&!lp.on)lpGo(false)},80);
 /* ---------- démarrage ---------- */
 const H=window.claude?.hot;H?.snapshot?.(()=>({S,mode:mode==='ex'||mode==='jouer'?mode:'jouer',listen,ex}));
 function boot(d){S={...show(),...(d?.S||{})};mode=d?.mode||'jouer';ex=d?.ex||null;setListen(d?.listen||'room');paintAll();$('rsvg').style.display='none';task();info();ro.observe(view);requestAnimationFrame(tick)}

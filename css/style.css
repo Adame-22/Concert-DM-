@@ -1140,6 +1140,9 @@ body.explain .stage-wrap, body.explain .console, body.explain .side { box-shadow
 body.table-open { overflow: hidden; }
 @media (max-width: 720px) {
   .view-table { bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
+  /* sur téléphone, la table prend toute la hauteur : la barre du haut de Sono Sim s’efface */
+  body.table-open .brand, body.table-open .top-tools { display: none; }
+  body.table-open .topbar { padding: 0; border: 0; }
 }
 @media (max-width: 420px) {
   .tabs button { font-size: 9.5px; letter-spacing: 0; }

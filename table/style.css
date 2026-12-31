@@ -48,3 +48,29 @@ aside{border-left:1px solid var(--line);display:flex;flex-direction:column;overf
 #lp button{min-height:44px;padding:8px 12px}#lp button[aria-pressed=true]{background:#ffd23f;color:#1b1c1f}
 #lpw{color:#f3f1ea;font-weight:600;padding:0 8px;white-space:nowrap}
 @media(max-width:520px){#lp button{padding:8px 9px}#lpw{flex-basis:100%;padding:2px 4px 0}#back{padding:12px 10px}}
+/* ---------- téléphone et tablette en portrait : en-tête compact, tiroir en bas ---------- */
+#grip,#lsw{display:none}
+@media(max-width:899px),(pointer:coarse){
+main{grid-template-columns:minmax(0,1fr)}aside{border-left:0}#tabs{grid-template-columns:repeat(4,auto);overflow-x:auto;padding-top:8px}#tabs button{white-space:nowrap}#info{margin-top:0}
+header{gap:6px 8px;padding:6px 10px}
+header h1,#zo,#zi,#zf,#ls{display:none!important}
+#lsw{display:flex;align-items:center;gap:6px;margin-left:auto}#lsw span{color:var(--soft)}
+#lsel{font:600 16px/1.2 Barlow,Arial,sans-serif;min-height:44px;border-radius:6px;border:0;background:var(--key);color:var(--ink);padding:8px 10px}
+main{grid-template-rows:minmax(0,1fr) auto}
+aside{max-height:128px;overflow:hidden;transition:max-height .25s ease;border-top:1px solid var(--line)}aside>*{flex-shrink:0}
+body.sheet aside{max-height:min(72vh,720px);overflow-y:auto}
+#grip{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;padding:14px 16px 8px;border-radius:0;background:var(--bg);text-align:left;font-weight:400;position:sticky;top:0;z-index:2;border-bottom:1px solid var(--line)}
+#grip::before{content:"";position:absolute;left:50%;top:5px;width:44px;height:4px;margin-left:-22px;border-radius:2px;background:var(--line)}
+#peek{flex:1;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gi{flex:none;font-size:13px;transition:transform .2s}body.sheet .gi{transform:rotate(180deg)}
+#view{touch-action:pan-x pan-y;padding:4px}
+#lp{bottom:6px}
+}
+@media(max-width:520px){
+#pw{order:1}#vw{order:2}#zoom{order:3;margin-left:auto}#lsw{order:5;flex:1 1 100%;margin-left:0}#lsw span{display:none}#lsel{width:100%}
+#back,#full,#un{font-size:0;padding:10px 13px}#back::before,#full::before,#un::before{font-size:20px;line-height:1}
+#back::before{content:"←"}#full::before{content:"⤢"}#un::before{content:"↶"}
+}
+/* téléphone couché : on garde un maximum de hauteur pour la table */
+@media(max-height:500px) and (max-width:1000px){aside{max-height:56px}header{padding:4px 10px}}
+@media(prefers-reduced-motion:reduce){aside{transition:none}}
