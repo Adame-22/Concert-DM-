@@ -852,7 +852,7 @@ body { background: radial-gradient(1200px 600px at 70% -10%, #1f1a2a 0%, rgba(19
   body { padding-bottom: calc(70px + env(safe-area-inset-bottom, 0px)); }
   .tabs {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 42; margin: 0; order: 0; width: auto;
-    display: grid; grid-template-columns: repeat(6, 1fr); gap: 0; overflow: visible;
+    display: grid; grid-template-columns: repeat(7, 1fr); gap: 0; overflow: visible;
     background: rgba(19, 22, 26, 0.96); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
     border-top: 1px solid var(--edge); padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
   }
@@ -1132,4 +1132,15 @@ body.explain .stage-wrap, body.explain .console, body.explain .side { box-shadow
 }
 @media (max-width: 420px) {
   .tabs button { font-size: 10.5px; letter-spacing: 0.02em; }
+}
+
+/* ------------------------------------------------------------ Ma table : la Delta SR d’entraînement, dans son propre document */
+.view-table { position: fixed; left: 0; right: 0; top: var(--tb, 58px); bottom: 0; z-index: 5; background: #fff; }
+.view-table iframe { display: block; width: 100%; height: 100%; border: 0; }
+body.table-open { overflow: hidden; }
+@media (max-width: 720px) {
+  .view-table { bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (max-width: 420px) {
+  .tabs button { font-size: 9.5px; letter-spacing: 0; }
 }

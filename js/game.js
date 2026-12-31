@@ -85,7 +85,7 @@
       const hash = (location.hash || '').replace('#', '');
       const firstTime = !Object.keys(U.store.get('parcours', {})).length;
       const narrow = root.innerWidth < 720;
-      if (['concert', 'atelier', 'parcours', 'quiz', 'fiches', 'cablage'].includes(hash)) this.switchView(hash);
+      if (['concert', 'atelier', 'parcours', 'quiz', 'fiches', 'cablage', 'table'].includes(hash)) this.switchView(hash);
       else if (firstTime || narrow) this.switchView('parcours');
       else this.switchView('concert');
     },
@@ -113,7 +113,8 @@
       });
       const sim = v === 'concert' || v === 'atelier';
       $('view-sim').hidden = !sim;
-      ['parcours', 'quiz', 'fiches', 'cablage'].forEach(k => { $('view-' + k).hidden = v !== k; });
+      ['parcours', 'quiz', 'fiches', 'cablage', 'table'].forEach(k => { $('view-' + k).hidden = v !== k; });
+      this.showTable(v === 'table');
       if (v !== 'cablage' && root.SonoCablage) root.SonoCablage.leave();
       if (v === 'cablage' && root.SonoCablage) root.SonoCablage.show();
       if (v !== 'parcours' && root.SonoParcours) root.SonoParcours.leave();
@@ -141,6 +142,21 @@
       }
       if (this.ui.armed) this.disarm();
       if (v !== 'oreille' && root.SonoLearn) root.SonoLearn.stopEar();
+    },
+
+    // la table Delta SR vit dans son propre document (table/), chargé la première fois qu’on ouvre l’onglet
+    showTable(on) {
+      const f = $('table-frame');
+      if (!f) return;
+      if (on) {
+        const bar = document.querySelector('.topbar'), tb = () => document.documentElement.style.setProperty('--tb', bar.offsetHeight + 'px');
+        tb();
+        if (!this.tbWatch && root.ResizeObserver) { this.tbWatch = new ResizeObserver(tb); this.tbWatch.observe(bar); }
+        if (!f.getAttribute('src')) f.setAttribute('src', 'table/index.html');
+      } else if (f.getAttribute('src')) {
+        try { f.contentWindow.postMessage('sonosim:pause', '*'); } catch (e) { /* pas encore chargée */ }
+      }
+      document.body.classList.toggle('table-open', on);
     },
 
     syncSoundButton() {

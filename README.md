@@ -19,6 +19,7 @@ Sur téléphone, commence par l’onglet **Apprendre**. Le concert complet (cons
 | **Câblage** | 6 installations à brancher soi-même : choisir le bon câble (XLR, jack, speakON), relier les bonnes prises en suivant la fiche de patch, penser au 48 V. Les branchements impossibles sont refusés avec l’explication, et « Tester le son » montre le signal qui circule et ce qui cloche. |
 | **Quiz** | Le jeu des questions : partie rapide (chrono par question, combos), par thème (micros, console, larsen, retours, scène, jour J), Oreille d’or (questions à l’écoute : quel instrument a disparu, la voix sature-t-elle, quelle fréquence siffle, qu’est-ce qui cloche dans ce mix), Chrono 60 s et Survie à 3 vies. XP, niveaux (de Stagiaire à Chef de régie), badges et révision des erreurs. |
 | **Atelier libre** | Matériel illimité, pas de chrono. Cinq **missions guidées** (premier micro, premier retour, provoquer puis maîtriser un larsen, le piège du 48 V, mélanger deux sources) : Jérôme ou Marc éclairent l’endroit où cliquer, et la mission avance toute seule quand c’est fait. Ensuite, ajoute n’importe quel instrument et regarde l’effet de chaque réglage sur la marge avant larsen. |
+| **Ma table** | Le simulateur de la vraie table d’entraînement, une Soundcraft Delta SR (14 voies mono, 2 stéréo, 4 groupes, master), fidèle aux photos. On tourne les potards, on enfonce les boutons, on pousse les faders et on entend le résultat (vumètres, casque, retours, larsen). À l’arrière, on branche les câbles et on ajoute son propre matériel : micros, clavier, ordinateur, enceintes, retours, enregistreur. La loupe (Haut, Milieu, Bas, ◀ ▶) agrandit une partie de la table pour la tablette. |
 | **Fiches** | La chaîne du son, dynamique / statique / DI, directivités, larsen, gain pas à pas, quel micro pour quoi, retours, check-list du jour J, glossaire. |
 
 ### Le son
@@ -83,6 +84,16 @@ Tout se règle dans `js/data.js` :
 - **Explique-moi** : active-le, puis touche n’importe quel bouton, réglage ou bonhomme : on t’explique à quoi il sert, sans rien modifier.
 - **Ta check-list** (onglet Scène du concert) : ce qu’il reste à faire pour le plateau en cours (micro de chaque musicien, 48 V, gains, retours demandés, conducteur). Toucher une ligne montre où agir.
 
+### Ma table (Delta SR)
+
+Le dossier `table/` est un simulateur à part, affiché dans l’onglet « Ma table » (et en plein écran par `table/index.html`).
+Il reprend toute la face avant et la face arrière de la Soundcraft Delta SR d’entraînement, avec des gros plans des vraies photos (`table/img/`).
+
+- **Bac à matériel** (face arrière, onglet Jouer) : choisis un appareil et qui joue devant. Il arrive par terre ; attrape sa fiche et branche-la. Le son suit le vrai trajet (prise, LINE, 48 V, GAIN, EQ, ON, fader, MIX ou groupes, master). Une enceinte ajoutée s’entend dans la salle, un retour ajouté un peu (il est sur scène). Le matériel ajouté est gardé sur l’appareil.
+- **Loupe** : Haut (gain et égaliseur), Milieu (aux, pan, boutons), Bas (faders). ◀ ▶ passent d’une voie à l’autre ; en loupe, toucher le fond d’une voie la centre.
+
+Inventé pour le simulateur, à vérifier sur la vraie table : les claviers branchés en jack (LINE enfoncé), les instruments joués et les niveaux d’entrée, le câblage de départ à l’arrière, la réverb nourrie par AUX 4 et revenant sur FX 1, INSERT qui ne produit rien, le 48 V sans effet sur les voies 13 et 14, le seuil du larsen et les courbes des potards.
+
 ## Organisation du code
 
 ```
@@ -106,6 +117,7 @@ js/coach.js       visite guidée, « Explique-moi », missions de l’atelier, c
 sw.js, manifest.webmanifest, icon.svg   appli installable et hors ligne
 js/game.js        déroulé du concert, notes, panneaux
 tests/            tests du moteur : `npm test` (Node 18+)
+table/            Ma table : le simulateur de la Delta SR (dessus, arrière, son, matériel ajouté, loupe)
 outils/video/     la vidéo de présentation, filmée dans l’appli (voir son README)
 ```
 

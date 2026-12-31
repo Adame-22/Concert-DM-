@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Ma table Delta SR</title>
+<meta name="claude:search" content="Simulateur en français de la table de mixage Soundcraft Delta SR entière : 14 voies mono, 2 stéréo, 4 groupes, master. On tourne les potards, on enfonce les boutons, on pousse les faders et on entend le résultat, avec vumètres, casque, retours et larsen. La face arrière montre les entrées et sorties, avec des câbles à brancher. Contient des exercices guidés, des pannes à réparer et un jeu pour trouver les boutons. Console virtuelle, mixing desk simulator.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600;700&family=Kalam:wght@400&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><a id="back" href="../index.html#table">← Sono Sim</a><a id="full" href="index.html" target="_top">Plein écran</a><h1>Ma table Delta SR</h1>
+<button id="pw" aria-pressed="false"><i></i><span>Allumer</span></button>
+<div id="vw" role="group" aria-label="Côté de la table"><button id="v-top" aria-pressed="true">Dessus</button><button id="v-rear" aria-pressed="false">Arrière</button></div>
+<div id="zoom"><button id="zo" aria-label="Reculer">−</button><button id="zf">Tout voir</button><button id="zi" aria-label="Zoomer">+</button><button id="un" disabled>Annuler</button></div>
+<div id="ls" role="group" aria-label="Où tu écoutes"><span>J’écoute</span></div></header>
+<main><section id="view" aria-label="La table"><div id="desk"></div></section>
+<aside><nav id="tabs"></nav><div id="task" aria-live="polite"></div><div id="info"></div></aside></main>
+<script src="data.js"></script><script src="rear.js"></script><script src="audio.js"></script><script src="app.js"></script>
+</body></html>
